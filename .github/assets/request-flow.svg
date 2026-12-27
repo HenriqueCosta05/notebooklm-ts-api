@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 344" width="880" height="344" role="img" aria-labelledby="request-flow-title request-flow-desc">
+<title id="request-flow-title">How a call reaches NotebookLM</title>
+<desc id="request-flow-desc">Code uses the client library directly or through the Express API; the client authenticates with saved browser cookies and calls the unofficial NotebookLM RPC endpoints.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#93c5fd"/></marker></defs>
+<rect width="880" height="344" rx="12" fill="#0b1220"/>
+<text x="32" y="40" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" font-weight="600" fill="#f1f5f9">How a call reaches NotebookLM</text>
+<path d="M224 132 L264 132" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M456 132 L496 132" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M688 132 L720 132" fill="none" stroke="#93c5fd" stroke-width="1.5" marker-end="url(#f)"/>
+<path d="M592 240 L592 168" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M128 96 L128 80 Q128 72 136 72 L584 72 Q592 72 592 80 L592 96" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<rect x="306" y="49" width="108" height="20" rx="3" fill="#0b1220"/>
+<text x="360.0" y="64" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="400" fill="#bfdbfe">as a library</text>
+<rect x="32" y="96" width="192" height="72" rx="8" fill="#1e3a8a" stroke="#3b82f6" stroke-width="1"/>
+<text x="128.0" y="128.0" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#f1f5f9" data-box="32,96,192,72">Your code</text>
+<text x="128.0" y="148.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="400" fill="#bfdbfe" data-box="32,96,192,72">or HTTP client</text>
+<rect x="264" y="96" width="192" height="72" rx="8" fill="#1e3a8a" stroke="#3b82f6" stroke-width="1"/>
+<text x="360.0" y="128.0" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#f1f5f9" data-box="264,96,192,72">Express API</text>
+<text x="360.0" y="148.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="400" fill="#bfdbfe" data-box="264,96,192,72">/api/v1</text>
+<rect x="496" y="96" width="192" height="72" rx="8" fill="#1e40af" stroke="#93c5fd" stroke-width="2"/>
+<text x="592.0" y="119.0" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#f1f5f9" data-box="496,96,192,72">NotebookLMClient</text>
+<text x="592.0" y="139.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="400" fill="#bfdbfe" data-box="496,96,192,72">RPC encode,</text>
+<text x="592.0" y="157.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="400" fill="#bfdbfe" data-box="496,96,192,72">decode, retry</text>
+<rect x="720" y="96" width="136" height="72" rx="8" fill="#1e3a8a" stroke="#3b82f6" stroke-width="1"/>
+<text x="788.0" y="128.0" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#f1f5f9" data-box="720,96,136,72">NotebookLM</text>
+<text x="788.0" y="148.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="400" fill="#bfdbfe" data-box="720,96,136,72">unofficial RPC</text>
+<rect x="496" y="240" width="192" height="72" rx="8" fill="#1e3a8a" stroke="#3b82f6" stroke-width="1"/>
+<text x="592.0" y="263.0" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#f1f5f9" data-box="496,240,192,72">Auth</text>
+<text x="592.0" y="283.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="400" fill="#bfdbfe" data-box="496,240,192,72">saved browser</text>
+<text x="592.0" y="301.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="400" fill="#bfdbfe" data-box="496,240,192,72">cookies</text>
+</svg>
