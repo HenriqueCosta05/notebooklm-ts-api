@@ -1155,12 +1155,12 @@ notebooklm-ts-api/
 │       └── routes/                 # Express routers
 ├── tests/
 │   └── unit/
-        ├── auth.spec.ts
-        ├── i18n.spec.ts
-        ├── error.middleware.spec.ts
-        └── rpc/
-            ├── encoder.spec.ts
-            └── decoder.spec.ts
+│       ├── auth.spec.ts
+│       ├── i18n.spec.ts
+│       ├── error.middleware.spec.ts
+│       └── rpc/
+│           ├── encoder.spec.ts
+│           └── decoder.spec.ts
 ├── .env.example
 ├── .prettierrc.json
 ├── jest.config.ts
