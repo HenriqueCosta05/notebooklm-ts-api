@@ -1,4 +1,13 @@
-# notebooklm-ts-api
+<h1 align="center">notebooklm-ts-api</h1>
+<h3 align="center">Unofficial NotebookLM client and REST API for Node.js</h3>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Node.js-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express" />
+  <img src="https://img.shields.io/badge/Jest-C21325?style=for-the-badge&logo=jest&logoColor=white" alt="Jest" />
+  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions" />
+</p>
 
 An **unofficial** Node.js / TypeScript wrapper for [NotebookLM](https://notebooklm.google.com/), providing both a programmatic client library and a self-hosted REST API server.
 
@@ -36,6 +45,12 @@ An **unofficial** Node.js / TypeScript wrapper for [NotebookLM](https://notebook
 
 ---
 
+**Status:** under development. Not published to npm: use it from a clone. It relies on undocumented NotebookLM endpoints that can change without notice.
+
+## How it works
+
+![Your code uses the client directly or through the Express API; the client calls NotebookLM with saved cookies](.github/assets/request-flow.svg)
+
 ## Features
 
 - 📓 **Notebooks** — list, create, get, rename, delete, describe, share
@@ -46,7 +61,7 @@ An **unofficial** Node.js / TypeScript wrapper for [NotebookLM](https://notebook
 - 🌐 **Express REST API** — self-hostable HTTP layer on top of the client library
 - 🛠️ **Development** — simple npm scripts for local development (no Docker required)
 - 🧪 **Tests** — 132 unit tests with Jest (TypeScript)
-- 🔁 **CI** — GitHub Actions workflow for lint → type-check → test → coverage
+- 🔁 **CI** — GitHub Actions workflow for type-check → test with coverage
 
 ---
 
@@ -149,11 +164,11 @@ console.log(notebooks);
 const notebook = await client.notebooks.create("My Research");
 
 // Add a URL source and wait for processing
-const source = await client.sources.add(notebook.id, {
-  type: "url",
-  url: "https://example.com/article",
-  wait: true,
-});
+const source = await client.sources.addUrl(
+  notebook.id,
+  "https://example.com/article",
+  { wait: true },
+);
 
 // Generate an audio overview
 const task = await client.artifacts.generateAudio(notebook.id, {
@@ -211,7 +226,7 @@ Copy `.env.example` to `.env` and adjust to your needs.
 | `HOST` | `0.0.0.0` | Network interface the server binds to |
 | `API_PREFIX` | `/api/v1` | URL prefix applied to all API routes |
 | `CORS_ORIGIN` | `*` | Allowed CORS origin(s) |
-| `REQUEST_TIMEOUT_MS` | `30000` | Global HTTP request timeout in milliseconds |
+| `REQUEST_TIMEOUT_MS` | `30000` | Read from the environment but not yet passed to the client |
 | `RATE_LIMIT_WINDOW_MS` | `60000` | Sliding window for the rate limiter (ms) |
 | `RATE_LIMIT_MAX` | `60` | Maximum requests per window per IP |
 | `NOTEBOOKLM_STORAGE_PATH` | _(unset)_ | Absolute path to `storage_state.json` |
@@ -700,7 +715,7 @@ Poll the generation status of an artifact task.
 
 ---
 
-#### `GET /api/v1/notebooks/:notebookId/artifacts/suggest-reports`
+#### `GET /api/v1/notebooks/:notebookId/artifacts/suggestions`
 
 Get AI-suggested report topics for the notebook.
 
@@ -953,7 +968,7 @@ Ask a question in the context of a notebook.
 
 ---
 
-#### `GET /api/v1/notebooks/:notebookId/chat/conversation`
+#### `GET /api/v1/notebooks/:notebookId/chat/conversation-id`
 
 Get the conversation ID for the notebook's most recent conversation.
 
@@ -1006,7 +1021,7 @@ Clear the cache for a specific conversation ID.
 
 ---
 
-#### `POST /api/v1/notebooks/:notebookId/chat/configure`
+#### `PUT /api/v1/notebooks/:notebookId/chat/configure`
 
 Configure the chat settings for a notebook.
 
@@ -1027,7 +1042,7 @@ Configure the chat settings for a notebook.
 
 ---
 
-#### `POST /api/v1/notebooks/:notebookId/chat/mode`
+#### `PUT /api/v1/notebooks/:notebookId/chat/mode`
 
 Set the chat mode for a notebook.
 
@@ -1100,13 +1115,11 @@ notebooklm-ts-api/
 ├── src/
 │   ├── application/
 │   │   ├── ports/                  # Interface contracts
-│   │   ├── use-cases/              # Orchestration logic
-│   │   │   ├── notebooks.use-case.ts
-│   │   │   ├── sources.use-case.ts
-│   │   │   ├── artifacts.use-case.ts
-│   │   │   └── chat.use-case.ts
-│   │   └── validation/             # Input validation helpers
-│   ├── common/                     # Shared utilities
+│   │   └── use-cases/              # Orchestration logic
+│   │       ├── notebooks.use-case.ts
+│   │       ├── sources.use-case.ts
+│   │       ├── artifacts.use-case.ts
+│   │       └── chat.use-case.ts
 │   ├── domain/
 │   │   └── models/
 │   │       └── notebooklm.types.ts # Domain interfaces and type maps
@@ -1130,9 +1143,8 @@ notebooklm-ts-api/
 │   │           ├── client.ts       # NotebookLMClient facade
 │   │           └── apis/           # Individual API service modules
 │   ├── main/
-│   │   ├── factories/
-│   │   │   └── notebooklm.factory.ts
-│   │   └── middlewares/
+│   │   └── factories/
+│   │       └── notebooklm.factory.ts
 │   └── presentation/
 │       ├── controllers/            # HTTP request handlers
 │       ├── middlewares/
@@ -1142,19 +1154,15 @@ notebooklm-ts-api/
 │       │   └── http.response.ts    # Consistent envelope helpers
 │       └── routes/                 # Express routers
 ├── tests/
-│   ├── unit/
-│   │   ├── auth.spec.ts
-│   │   ├── i18n.spec.ts
-│   │   ├── error.middleware.spec.ts
-│   │   └── rpc/
-│   │       ├── encoder.spec.ts
-│   │       └── decoder.spec.ts
-│   └── integration/
+│   └── unit/
+│       ├── auth.spec.ts
+│       ├── i18n.spec.ts
+│       ├── error.middleware.spec.ts
+│       └── rpc/
+│           ├── encoder.spec.ts
+│           └── decoder.spec.ts
 ├── .env.example
-├── .eslintrc.json
 ├── .prettierrc.json
-├── Dockerfile
-├── docker-compose.yml
 ├── jest.config.ts
 ├── package.json
 ├── tsconfig.json
@@ -1162,25 +1170,6 @@ notebooklm-ts-api/
 ```
 
 ---
-
-## Development
-
-Start the project locally with the existing npm scripts — no Docker required.
-
-```bash
-# Start with hot-reload
-npm run dev
-
-# Type-check only (no emit)
-npm run lint:ts
-
-# Lint and auto-fix
-npm run lint
-
-# Build to dist/
-npm run build
-```
-
 
 ## Development
 
